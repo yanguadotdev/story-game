@@ -12,13 +12,18 @@ export interface GeneratedImage {
   uint8ArrayData?: Uint8Array
 }
 
+export interface ConversationHistory {
+  role: 'user' | 'assistant'
+  content: string
+}
+
 export interface GenerateStoryRequest {
   userMessage: string
-  conversationHistory: string
+  conversationHistory: ConversationHistory[]
   isStart: boolean
 }
 
 export interface GenerateStoryResponse {
-  story: string
-  image: GeneratedImage
+  narrative: string
+  imagePrompt: GeneratedImage
 }
