@@ -27,3 +27,7 @@ export interface GenerateStoryResponse {
   narrative: string
   imagePrompt: GeneratedImage
 }
+
+export interface GenerateImageRequest {
+  imagePrompt: string
+}
