@@ -1,28 +1,9 @@
 'use client'
 import { useEffect } from "react";
+import { useZombieGame } from "./hooks/use-zombie-game";
 
 export default function Home() {
-  useEffect(() => {
-    // fetch('/api/generate-story', {
-    //   method: 'POST',
-    //   body: JSON.stringify({
-    //     userMessage: 'I want to go to the store',
-    //     conversationHistory: [],
-    //     isStart: true
-    //   })
-    // }).then((response) => response.json())
-    //   .then(data => {
-    //     fetch('/api/generate-image', {
-    //       method: 'POST',
-    //       body: JSON.stringify({
-    //         imagePrompt: data.imagePrompt
-    //       })
-    //     }).then((response) => response.json())
-    //       .then(imageData => console.log(imageData))
-    //       .catch(error => console.error(error))
-    //   })
-    //   .catch(error => console.error(error))
-  }, [])
+  const { messages, input, isLoading } = useZombieGame()
   return (
     <div className="min-h-screen">
       Zoombie Apocalypsis Game
