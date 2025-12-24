@@ -60,7 +60,7 @@ export function useZombieGame() {
       setMessages((prevMessages) =>
         prevMessages.map((message) => {
           if (message.id === messageId) {
-            return { ...message, imageLoading: false };
+            return { ...message, imageLoading: false, image: imageData.image };
           }
 
           return message;
