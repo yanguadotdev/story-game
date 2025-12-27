@@ -26,7 +26,10 @@ export function GameInput({
   const inputSubmitIsDisabled = isLoading || inputTrimmed.length === 0;
 
   return (
-    <PromptInput onSubmit={onSubmit} className="relative">
+    <PromptInput
+      onSubmit={onSubmit}
+      className="absolute bottom-4 inset-x-0 bg-black/25 backdrop-blur-sm"
+    >
       <PromptInputTextarea
         value={input}
         placeholder={UI_MESSAGES.PLACEHOLDERS.INPUT}
