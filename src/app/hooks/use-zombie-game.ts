@@ -1,9 +1,6 @@
 import { useState, useEffect } from "react";
-import type {
-  GameMessage,
-  ConversationHistory,
-  GenerateStoryResponse,
-} from "@/lib/types";
+import type { GameMessage } from "@/lib/types";
+import { type PromptInputMessage } from "@/components/ai-elements/prompt-input";
 
 export function useZombieGame() {
   const [messages, setMessages] = useState<GameMessage[]>([]);
@@ -81,7 +78,10 @@ export function useZombieGame() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (
+    message: PromptInputMessage,
+    e: React.FormEvent<HTMLFormElement>,
+  ) => {
     e.preventDefault();
 
     if (!input.trim() || isLoading) return;

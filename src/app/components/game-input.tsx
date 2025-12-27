@@ -2,13 +2,17 @@ import {
   PromptInput,
   PromptInputTextarea,
   PromptInputSubmit,
+  type PromptInputMessage,
 } from "@/components/ai-elements/prompt-input";
 import { UI_MESSAGES } from "@/lib/consts";
 
 interface GameInputProps {
   input: string;
   onInputChange: (input: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  onSubmit: (
+    message: PromptInputMessage,
+    e: React.FormEvent<HTMLFormElement>,
+  ) => void;
   isLoading: boolean;
 }
 
@@ -22,14 +26,17 @@ export function GameInput({
   const inputSubmitIsDisabled = isLoading || inputTrimmed.length === 0;
 
   return (
-    <PromptInput onSubmit={onSubmit}>
+    <PromptInput onSubmit={onSubmit} className="relative">
       <PromptInputTextarea
         value={input}
         placeholder={UI_MESSAGES.PLACEHOLDERS.INPUT}
         onChange={onInputChange}
         disabled={isLoading}
       />
-      <PromptInputSubmit disabled={inputSubmitIsDisabled} />
+      <PromptInputSubmit
+        disabled={inputSubmitIsDisabled}
+        className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+      />
     </PromptInput>
   );
 }
