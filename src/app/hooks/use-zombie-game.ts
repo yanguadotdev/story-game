@@ -1,25 +1,29 @@
 import { useState, useEffect } from "react";
 import type { GameMessage } from "@/lib/types";
 import { type PromptInputMessage } from "@/components/ai-elements/prompt-input";
+import { start } from "node:repl";
 
 export function useZombieGame() {
   const [messages, setMessages] = useState<GameMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const startGame = async () => {
+  const storyGenerator = async (isStart: boolean) => {
+    let response;
     try {
       setIsLoading(true);
-
-      const response = await fetch("/api/generate-story", {
+      response = await fetch("/api/generate-story", {
         method: "POST",
-        body: JSON.stringify({ isStart: true }),
+        body: JSON.stringify({
+          userMessage: input,
+          conversationHistory: messages,
+          isStart,
+        }),
       });
 
       if (!response.ok) {
-        throw new Error("Error generating story");
+        throw new Error("Failed to generate Story");
       }
-
       const data = await response.json();
 
       const messageId = crypto.randomUUID();
@@ -30,13 +34,17 @@ export function useZombieGame() {
         imageLoading: true,
       };
 
-      setMessages([newMessage]);
+      setMessages((prevMessages) => [...prevMessages, newMessage]);
       generateImage(messageId, data.imagePrompt);
     } catch (error) {
       console.error("Error generating story: ", error);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const startGame = async () => {
+    await storyGenerator(true);
   };
 
   const generateImage = async (messageId: string, imagePrompt: string) => {
@@ -53,7 +61,6 @@ export function useZombieGame() {
       }
 
       const imageData = await response.json();
-
       setMessages((prevMessages) =>
         prevMessages.map((message) => {
           if (message.id === messageId) {
@@ -96,38 +103,7 @@ export function useZombieGame() {
     setInput("");
     setMessages((prevMessages) => [...prevMessages, userMessage]);
 
-    try {
-      const response = await fetch("/api/generate-story", {
-        method: "POST",
-        body: JSON.stringify({
-          userMessage: input,
-          conversationHistory: messages,
-          isStart: false,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to generate Story");
-      }
-
-      const data = await response.json();
-
-      const messageId = crypto.randomUUID();
-
-      const assistantMessage: GameMessage = {
-        id: messageId,
-        role: "assistant",
-        content: data.narrative,
-        imageLoading: true,
-      };
-
-      setMessages((prevMessages) => [...prevMessages, assistantMessage]);
-      generateImage(messageId, data.imagePrompt);
-    } catch (error) {
-      console.error("Error generating story: ", error);
-    } finally {
-      setIsLoading(false);
-    }
+    await storyGenerator(false); // GEMINI CONTINUE THE STORY
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
