@@ -13,15 +13,14 @@ export default function Home() {
   const { messages, input, isLoading, handleSubmit, handleInputChange } =
     useZombieGame();
   return (
-    <div className="h-screen p-4 pb-20 max-w-xl mx-auto font-mono relative overflow-hidden">
-      <Conversation className="h-full overflow-y-auto conversation">
-        <ConversationContent>
+    <div className="h-screen p-4 pb-20 px-6 font-mono relative overflow-hidden">
+      <Conversation className="h-full overflow-y-auto">
+        <ConversationContent className="max-w-2xl mx-auto">
           {messages.map((message) => (
             <GameMessage key={message.id} message={message} />
           ))}
           {isLoading && <GameLoader />}
         </ConversationContent>
-
         <ConversationScrollButton className="cursor-pointer" />
       </Conversation>
 

@@ -28,7 +28,7 @@ export function GameInput({
   return (
     <PromptInput
       onSubmit={onSubmit}
-      className="absolute bottom-4 inset-x-0 bg-black/25 backdrop-blur-sm"
+      className="absolute bottom-4 inset-x-0 bg-black/25 backdrop-blur-sm max-w-2xl left-1/2 -translate-x-1/2"
     >
       <PromptInputTextarea
         value={input}
