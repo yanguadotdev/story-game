@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import type { GameMessage } from "@/lib/types";
 import { type PromptInputMessage } from "@/components/ai-elements/prompt-input";
-import { start } from "node:repl";
 
 export function useZombieGame() {
   const [messages, setMessages] = useState<GameMessage[]>([]);
